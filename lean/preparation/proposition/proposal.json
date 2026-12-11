@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r,N$ be nonnegative integers and $s,t$ integers. Form the coefficients and determinants\n$$\nc_{r,t}=\n\\begin{cases}\n\\binom{2t+r}{t}, & t\\ge 0,\\\\\n0, & t<0,\n\\end{cases}\n\\qquad\nd_{r,s}(N)=\\det\\bigl(c_{r,i+j+s}\\bigr)_{0\\le i,j<N}.\n$$\nTake the empty determinant to be $d_{r,s}(0)=1$.",
+      "id": "coefficient-and-determinant",
+      "lean_fragment": "  let hankel : ℕ → ℤ → ℕ → ℤ := fun r s size =>\n    (Matrix.of fun i j : Fin size =>\n      let t : ℤ := (i.val : ℤ) + (j.val : ℤ) + s\n      if t < 0 then 0 else (Nat.choose (2 * t.toNat + r) t.toNat : ℤ)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do the following five identities hold simultaneously for every integer $k\\ge 1$, every integer $m\\ge -1$, and every integer $n\\ge 0$, as stated in Conjecture Seventeen?",
+      "id": "integer-parameters-and-shift",
+      "lean_fragment": "  ∀ (k : ℕ) (m : ℤ) (n : ℕ), 1 ≤ k → (-1 : ℤ) ≤ m →\n    let h : ℕ := ((k : ℤ) + m).toNat\n    let offset : ℕ := (m + 1).toNat\n    let evenOrder : ℕ := 2 * h\n    let oddOrder : ℕ := evenOrder + 1\n    let shift : ℤ := -m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{2k+2m+1,-m}\\bigl((2k+2m+1)n\\bigr)\n  &= (2n+1)^k,\\\\",
+      "id": "odd-multiple",
+      "lean_fragment": "    let oddValue : ℤ := (2 * (n : ℤ) + 1) ^ k\n    hankel oddOrder shift (oddOrder * n) = oddValue ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{2k+2m+1,-m}\\bigl((2k+2m+1)n+1+m\\bigr)\n  &= (-1)^{\\binom{m+1}{2}}(2n+1)^k,\\\\",
+      "id": "odd-offset",
+      "lean_fragment": "    hankel oddOrder shift (oddOrder * n + offset) =\n      (-1 : ℤ) ^ Nat.choose offset 2 * oddValue ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{2k+2m+1,-m}\\bigl((2k+2m+1)n+k+m+1\\bigr)\n  &= (-1)^{\\binom{m+k+1}{2}}4^k(n+1)^k,\\\\",
+      "id": "odd-middle-offset",
+      "lean_fragment": "    hankel oddOrder shift (oddOrder * n + h + 1) =\n      (-1 : ℤ) ^ Nat.choose (h + 1) 2 * (4 : ℤ) ^ k * ((n : ℤ) + 1) ^ k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{2k+2m,-m}\\bigl((2k+2m)n\\bigr)\n  &= (-1)^{(k+m)n},\\\\",
+      "id": "even-multiple",
+      "lean_fragment": "    hankel evenOrder shift (evenOrder * n) = (-1 : ℤ) ^ (h * n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{2k+2m,-m}\\bigl((2k+2m)n+m+1\\bigr)\n  &= (-1)^{\\binom{m+1}{2}+(k+m)n}.",
+      "id": "even-offset",
+      "lean_fragment": "    hankel evenOrder shift (evenOrder * n + offset) =\n      (-1 : ℤ) ^ (Nat.choose offset 2 + h * n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-780b0e7dcf2438d20cf507d20ddb3a895f2c351a",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture proposes exact determinant values at five families of matrix sizes, three with odd coefficient parameter and two with even coefficient parameter. The registered proposition asks whether all five identities hold throughout the stated integer ranges.",
+      "credit": "Johann Cigler posed Conjecture Seventeen in the second version of his 2023 preprint. He credits earlier work by Johann Cigler and Mike Tyson for results when the shift parameter is zero.",
+      "motivation": "Cigler used experiments on shifted Hankel determinants of Catalan convolution powers to look for analogous evaluations for binomial coefficients. He cites earlier results for zero shift parameter as motivation for the five formulas.",
+      "statement": "Let $r,N$ be nonnegative integers and $s,t$ integers. Form the coefficients and determinants\n$$\nc_{r,t}=\n\\begin{cases}\n\\binom{2t+r}{t}, & t\\ge 0,\\\\\n0, & t<0,\n\\end{cases}\n\\qquad\nd_{r,s}(N)=\\det\\bigl(c_{r,i+j+s}\\bigr)_{0\\le i,j<N}.\n$$\nTake the empty determinant to be $d_{r,s}(0)=1$.\n\nDo the following five identities hold simultaneously for every integer $k\\ge 1$, every integer $m\\ge -1$, and every integer $n\\ge 0$, as stated in Conjecture Seventeen?\n$$\n\\begin{aligned}\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n\\bigr)\n  &= (2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+1+m\\bigr)\n  &= (-1)^{\\binom{m+1}{2}}(2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+k+m+1\\bigr)\n  &= (-1)^{\\binom{m+k+1}{2}}4^k(n+1)^k,\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n\\bigr)\n  &= (-1)^{(k+m)n},\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n+m+1\\bigr)\n  &= (-1)^{\\binom{m+1}{2}+(k+m)n}.\n\\end{aligned}\n$$",
+      "title": "Cigler’s Conjecture Seventeen on binomial Hankel determinant evaluations"
+    },
+    "zh": {
+      "contribution": "原猜想给出五族矩阵尺寸处的行列式精确求值，其中三族的系数参数为奇数，两族为偶数。登记命题询问五条等式是否在给定的整数范围内同时成立。",
+      "credit": "Johann Cigler 在其二〇二三年预印本第二版提出猜想十七。他明确援引自己与 Mike Tyson 关于移位参数为零时的先前结果。",
+      "motivation": "Cigler 在实验考察卡特兰数卷积幂的移位亨克尔行列式之后，考察二项式系数的类似求值。他援引移位参数为零时的先前结果，作为提出这五条公式的动机。",
+      "statement": "设 $r,N$ 为非负整数，$s,t$ 为整数。定义系数和行列式\n$$\nc_{r,t}=\n\\begin{cases}\n\\binom{2t+r}{t}, & t\\ge 0,\\\\\n0, & t<0,\n\\end{cases}\n\\qquad\nd_{r,s}(N)=\\det\\bigl(c_{r,i+j+s}\\bigr)_{0\\le i,j<N}.\n$$\n约定空行列式 $d_{r,s}(0)=1$。\n\n对每个整数 $k\\ge 1$、每个整数 $m\\ge -1$ 以及每个整数 $n\\ge 0$，猜想十七中的下列五条等式是否同时成立？\n$$\n\\begin{aligned}\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n\\bigr)\n  &= (2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+1+m\\bigr)\n  &= (-1)^{\\binom{m+1}{2}}(2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+k+m+1\\bigr)\n  &= (-1)^{\\binom{m+k+1}{2}}4^k(n+1)^k,\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n\\bigr)\n  &= (-1)^{(k+m)n},\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n+m+1\\bigr)\n  &= (-1)^{\\binom{m+1}{2}+(k+m)n}.\n\\end{aligned}\n$$",
+      "title": "Cigler 猜想十七：二项式系数的亨克尔行列式求值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091528-39B6-CiglerBinomialHankelDeterminantEvaluations",
+  "review_scope": {
+    "boundary_cases": "Negative coefficient indices are explicitly set to zero. Size zero is covered by the determinant on the empty finite index type. Shift parameter minus one, sequence index zero, and the allowed corner where k plus m is zero are included. At that corner, the even coefficient parameter and both even matrix sizes are zero.",
+    "correspondence": {
+      "conclusion": "The target universally quantifies the conjunction of all five displayed equalities. It preserves the two coefficient parameters, the five matrix sizes and their associated signs and magnitudes, including the literal third equality.",
+      "correspondence": "After setting h to k plus m and offset to m plus one, both are nonnegative under the hypotheses. Thus the conversions to natural numbers preserve their values, and oddOrder and evenOrder are exactly the printed odd and even coefficient parameters. Each equality is matched in order.",
+      "definitions": "The immediately preceding paragraph uses ordinary binomial coefficients for nonnegative sequence indices and zero at negative indices. The shifted Hankel determinant takes all row and column indices from zero through its size minus one, with the usual empty determinant convention from page one.",
+      "hypotheses": "The printed heading explicitly gives m at least minus one. The positive integer role for k and the nonnegative integer sequence index n follow the paper’s convention. The shift remains the additive inverse of m in the integers.",
+      "reviewer": "site-review-7qZDeHsKqQSZ83_8-SJf7f5BUVajt_mEdYlGTUOZIdI",
+      "scope": "The registration is for Johann Cigler’s entire Conjecture Seventeen. The degree and reciprocity assertions in Conjecture Sixteen and the degree and leading-coefficient assertions in Conjecture Eighteen address distinct propositions. The prior zero-shift work provides motivation only within the cited evidence.",
+      "source_statement": "The author explicitly introduces Conjecture Seventeen in Section Four on printed page eleven. The five consecutive display lines form a single conjecture about binomial Hankel determinant evaluations."
+    },
+    "dependencies": "The file imports Mathlib and uses natural binomial coefficients, signed integers, finite indices and matrix determinants. The coefficient function and the quantifier structure are defined within the frozen proposition.",
+    "domains": "Lean uses natural numbers for the coefficient parameter, matrix sizes, k and n, and integers for m, the shift, the sequence index and determinant values. Its finite index type models precisely the zero-based row and column range.",
+    "nonvacuity": "For instance k equal to two and m equal to minus one, with n equal to zero or one, meets the hypotheses and has a nonempty matrix for the third clause. The third equality remains a substantive assertion at these points.",
+    "preparer": "site-publication-780b0e7dcf2438d20cf507d20ddb3a895f2c351a",
+    "reviewer": "site-review-7qZDeHsKqQSZ83_8-SJf7f5BUVajt_mEdYlGTUOZIdI",
+    "source_sha256": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a",
+    "target_digest": "6905567e7e99e53537cb72b658f111e785c17875b7d81f9dc475e89014fd2416"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "Section Four, Conjecture Seventeen and the preceding determinant definition, printed page eleven",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the five identities. He credits earlier results by Johann Cigler and Mike Tyson for the parameter value zero as motivation.",
+    "revision": "780b0e7dcf2438d20cf507d20ddb3a895f2c351a",
+    "sha256": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a"
+  },
+  "source_digest": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a",
+  "sources": {
+    "README.md": {
+      "sha256": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hankel : ℕ → ℤ → ℕ → ℤ := fun r s size =>\n    (Matrix.of fun i j : Fin size =>\n      let t : ℤ := (i.val : ℤ) + (j.val : ℤ) + s\n      if t < 0 then 0 else (Nat.choose (2 * t.toNat + r) t.toNat : ℤ)).det\n  ∀ (k : ℕ) (m : ℤ) (n : ℕ), 1 ≤ k → (-1 : ℤ) ≤ m →\n    let h : ℕ := ((k : ℤ) + m).toNat\n    let offset : ℕ := (m + 1).toNat\n    let evenOrder : ℕ := 2 * h\n    let oddOrder : ℕ := evenOrder + 1\n    let shift : ℤ := -m\n    let oddValue : ℤ := (2 * (n : ℤ) + 1) ^ k\n    hankel oddOrder shift (oddOrder * n) = oddValue ∧\n    hankel oddOrder shift (oddOrder * n + offset) =\n      (-1 : ℤ) ^ Nat.choose offset 2 * oddValue ∧\n    hankel oddOrder shift (oddOrder * n + h + 1) =\n      (-1 : ℤ) ^ Nat.choose (h + 1) 2 * (4 : ℤ) ^ k * ((n : ℤ) + 1) ^ k ∧\n    hankel evenOrder shift (evenOrder * n) = (-1 : ℤ) ^ (h * n) ∧\n    hankel evenOrder shift (evenOrder * n + offset) =\n      (-1 : ℤ) ^ (Nat.choose offset 2 + h * n)\n",
+    "state": "preparing",
+    "target_digest": "6905567e7e99e53537cb72b658f111e785c17875b7d81f9dc475e89014fd2416"
+  },
+  "target_id": "proposition"
+}
