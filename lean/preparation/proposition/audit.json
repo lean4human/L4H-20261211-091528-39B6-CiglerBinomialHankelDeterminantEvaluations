@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty finite matrix has determinant one. In a nonempty matrix the zero coefficient convention still applies whenever the shifted index is negative.",
+      "clause": "coefficient-and-determinant",
+      "conclusion": "The square matrix contains the coefficient at the sum of its row index, column index and signed shift. Its determinant is taken over the integers, preserving negative values.",
+      "definitions": "The natural binomial coefficient uses upper index twice the sequence index plus the coefficient parameter and lower index the sequence index. A signed test returns zero on negative indices.",
+      "dependencies": "The target uses Mathlib finite indices, natural binomial coefficients, Matrix.of and the integer-valued matrix determinant.",
+      "hypotheses": "For a nonnegative sequence index, conversion to a natural number preserves its integer value. For a negative sequence index the zero branch is taken before the binomial expression is used.",
+      "nonvacuity": "For coefficient parameter three, shift one and size two, the definition yields entries five, twenty-one, twenty-one and eighty-four in row order.",
+      "quantifiers": "The coefficient parameter and matrix size are nonnegative integers. The shift and coefficient index range over the integers. Each matrix index ranges over the finite set of the given size.",
+      "scope_and_credit": "Cigler gives the binomial and determinant definitions just before Conjecture Seventeen on page eleven. The page-one convention supplies the usual empty determinant value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m equals minus one, the offset is zero. At k equal to one and m equal to minus one, the even parameter is zero and the odd parameter is one.",
+      "clause": "integer-parameters-and-shift",
+      "conclusion": "The same triple feeds all five equalities. The coefficient parameters expand to twice k plus twice m and one more than that expression.",
+      "definitions": "The auxiliary values are k plus m, m plus one, twice the first value, one more than that even value, and the additive inverse of m.",
+      "dependencies": "Lean uses natural and integer types, casts of natural numbers into the integers, and conversion of the two proved nonnegative expressions to natural numbers.",
+      "hypotheses": "The explicit bounds ensure that k plus m and m plus one are nonnegative integers before conversion. The additive inverse of m is kept in the integers.",
+      "nonvacuity": "The point k equal to two, m equal to minus one and n equal to zero satisfies both inequalities. Positive sequence indices are admissible as well.",
+      "quantifiers": "The proposition ranges over every natural k and n and every signed integer m, with k at least one and m at least minus one as explicit implications.",
+      "scope_and_credit": "The lower bound on m is printed in Conjecture Seventeen. The positive k and nonnegative n follow the paper’s parameter and sequence conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the matrix is empty and twice n plus one equals one, giving one on both sides including at m equal to minus one.",
+      "clause": "odd-multiple",
+      "conclusion": "The determinant at a multiple of the odd parameter equals the kth power of twice n plus one. This first right-hand side has no sign factor.",
+      "definitions": "The odd coefficient parameter is twice k plus twice m plus one. The signed shift is the additive inverse of m and the size is the odd parameter times n.",
+      "dependencies": "The clause uses the local Hankel determinant and oddOrder variables, and the integer power stored in oddValue.",
+      "hypotheses": "The lower bounds on k and m give an odd coefficient parameter of at least one. The allowed natural n makes the displayed size nonnegative.",
+      "nonvacuity": "At k equal to two, m equal to minus one and n equal to one the claimed equality concerns a matrix of size three.",
+      "quantifiers": "The first equality is required for every natural sequence index n under the same integer bounds on k and m as the other four equalities.",
+      "scope_and_credit": "This is the first displayed equality of Johann Cigler’s Conjecture Seventeen on page eleven, using the ordinary binomial coefficient sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to minus one, the offset and its binomial exponent are both zero, and this reduces to the first displayed identity.",
+      "clause": "odd-offset",
+      "conclusion": "The second determinant equals the same kth power as in the first equality, multiplied by minus one raised to the stated binomial exponent.",
+      "definitions": "Its matrix size adds the offset m plus one to the odd-parameter multiple. Its sign uses the binomial coefficient choosing two from that offset.",
+      "dependencies": "The clause uses the local determinant and oddValue as in the first equality, and natural binomial coefficients for the sign exponent.",
+      "hypotheses": "Because m is at least minus one, both the size offset and the upper argument of the binomial sign exponent are natural numbers.",
+      "nonvacuity": "The allowed triple k equal to two, m equal to one and n equal to one has a positive offset and a nontrivial sign exponent.",
+      "quantifiers": "The second equality uses the same universal range, including zero sequence index and shift parameter minus one.",
+      "scope_and_credit": "This is the second displayed equality on page eleven, attributed to Cigler. Its offset and sign remain separate from those of the third equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to two, m equal to minus one and n equal to zero, the determinant is minus twenty-one and the printed right-hand side is minus sixteen.",
+      "clause": "odd-middle-offset",
+      "conclusion": "The right-hand side is the printed sign times four to the kth power times n plus one to the kth power, with n plus one grouped before exponentiation.",
+      "definitions": "The odd-parameter multiple is increased by k plus m plus one. The sign exponent chooses two from that same quantity and the shift remains signed.",
+      "dependencies": "The determinant uses the local binomial definition. The exponent uses Nat.choose and the three factors on the right are multiplied in the integers.",
+      "hypotheses": "The lower bounds on k and m make their sum nonnegative and the additional size at least one, so this clause never refers to an empty matrix.",
+      "nonvacuity": "The admissible witness has a two-by-two matrix and a nontrivial sign. The equality therefore gives a falsifiable part of the original conjunction.",
+      "quantifiers": "The third equality keeps the same universal quantifiers and is required at the boundary m equal to minus one as well as at positive n.",
+      "scope_and_credit": "This is Johann Cigler’s third printed equality. Source correspondence preserves it verbatim in meaning, including the factor identified by the arithmetic counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero, or at k plus m equal to zero, both the matrix size and sign exponent are zero, so the conjectured value is one.",
+      "clause": "even-multiple",
+      "conclusion": "The fourth determinant is minus one raised to the product of k plus m and n. There is no additional multiplicative magnitude.",
+      "definitions": "The coefficient parameter is twice k plus twice m. The size is a multiple of that even parameter and the sign exponent is k plus m, multiplied by n.",
+      "dependencies": "The clause uses the local determinant, evenOrder and the natural product as exponent of the integer minus one.",
+      "hypotheses": "The natural conversion of k plus m is exact under the bounds, so the matrix size and the sign exponent are nonnegative.",
+      "nonvacuity": "For k equal to two, m equal to minus one and n equal to one, this clause specifies a matrix of size two and an odd sign exponent.",
+      "quantifiers": "The fourth equality applies to the same universally quantified k, m and n, including values with zero coefficient parameter.",
+      "scope_and_credit": "This is the fourth displayed equality of Johann Cigler’s Conjecture Seventeen, the first of its two even-parameter formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to minus one the binomial term and size offset vanish. At k plus m equal to zero, the hypotheses also force that offset to be zero.",
+      "clause": "even-offset",
+      "conclusion": "The fifth determinant is the integer sign with the sum of the binomial exponent and the product exponent. Both terms lie inside the same exponent.",
+      "definitions": "The matrix size adds m plus one to the multiple of the even parameter. The power exponent adds the binomial offset term to the product from the fourth equality.",
+      "dependencies": "The local determinant and evenOrder are used with Nat.choose, natural addition and multiplication, and integer exponentiation.",
+      "hypotheses": "Both m plus one and k plus m are nonnegative under the stated bounds, so their natural conversions preserve the full signed-parameter range.",
+      "nonvacuity": "At k equal to two, m equal to one and n equal to one the matrix is nonempty and both exponent terms contribute to the predicted sign.",
+      "quantifiers": "The fifth equality shares the same bounds and integer roles and ranges over all natural sequence indices n.",
+      "scope_and_credit": "This is the final equality printed in Conjecture Seventeen by Johann Cigler. The subsequent paragraph introduces a separately numbered conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a251d57842ce5e8bab1b4557d41eb107fe284024df28ebed4f138e1f42cabc9",
+  "repository": "lean4human/L4H-20261211-091528-39B6-CiglerBinomialHankelDeterminantEvaluations",
+  "reviewer_operation": "site-review-7qZDeHsKqQSZ83_8-SJf7f5BUVajt_mEdYlGTUOZIdI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Four of the fixed Cigler preprint defines the binomial coefficient sequence and its shifted Hankel determinants immediately before Conjecture Seventeen. The heading and all five equalities on page eleven are accounted for by the definition, parameter and equality clauses. The empty determinant follows the paper’s convention on page one. The formal target uses the assertion that all five equalities hold for each admissible triple, so a failure of any one equality is a disproof of that target. Reference three is cited in the paper as motivation at zero shift parameter. The separately numbered Conjecture Eighteen on page twelve concerns degrees and leading coefficients, which are distinct from the requested exact evaluations.",
+  "source_digest": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a",
+  "target_id": "proposition"
+}
