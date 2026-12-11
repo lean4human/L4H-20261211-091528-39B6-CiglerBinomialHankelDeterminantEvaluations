@@ -24,6 +24,30 @@
           "value": "该猜想给出了五族尺寸处移位二项式系数亨克尔行列式的精确求值，涉及奇、偶两类系数参数，并涵盖边界移位。"
         }
       },
+      "review": {
+        "boundary_cases": "Negative coefficient indices are explicitly set to zero. Size zero is covered by the determinant on the empty finite index type. Shift parameter minus one, sequence index zero, and the allowed corner where k plus m is zero are included. At that corner, the even coefficient parameter and both even matrix sizes are zero.",
+        "correspondence": {
+          "conclusion": "The target universally quantifies the conjunction of all five displayed equalities. It preserves the two coefficient parameters, the five matrix sizes and their associated signs and magnitudes, including the literal third equality.",
+          "correspondence": "After setting h to k plus m and offset to m plus one, both are nonnegative under the hypotheses. Thus the conversions to natural numbers preserve their values, and oddOrder and evenOrder are exactly the printed odd and even coefficient parameters. Each equality is matched in order.",
+          "definitions": "The immediately preceding paragraph uses ordinary binomial coefficients for nonnegative sequence indices and zero at negative indices. The shifted Hankel determinant takes all row and column indices from zero through its size minus one, with the usual empty determinant convention from page one.",
+          "hypotheses": "The printed heading explicitly gives m at least minus one. The positive integer role for k and the nonnegative integer sequence index n follow the paper’s convention. The shift remains the additive inverse of m in the integers.",
+          "reviewer": "site-review-7qZDeHsKqQSZ83_8-SJf7f5BUVajt_mEdYlGTUOZIdI",
+          "scope": "The registration is for Johann Cigler’s entire Conjecture Seventeen. The degree and reciprocity assertions in Conjecture Sixteen and the degree and leading-coefficient assertions in Conjecture Eighteen address distinct propositions. The prior zero-shift work provides motivation only within the cited evidence.",
+          "source_statement": "The author explicitly introduces Conjecture Seventeen in Section Four on printed page eleven. The five consecutive display lines form a single conjecture about binomial Hankel determinant evaluations."
+        },
+        "dependencies": "The file imports Mathlib and uses natural binomial coefficients, signed integers, finite indices and matrix determinants. The coefficient function and the quantifier structure are defined within the frozen proposition.",
+        "domains": "Lean uses natural numbers for the coefficient parameter, matrix sizes, k and n, and integers for m, the shift, the sequence index and determinant values. Its finite index type models precisely the zero-based row and column range.",
+        "evidence": {
+          "audit_sha256": "035f7c020af83256b55e8d8c2ebdb1b29494bddf675b66211b95464e224bef58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a251d57842ce5e8bab1b4557d41eb107fe284024df28ebed4f138e1f42cabc9"
+        },
+        "nonvacuity": "For instance k equal to two and m equal to minus one, with n equal to zero or one, meets the hypotheses and has a nonempty matrix for the third clause. The third equality remains a substantive assertion at these points.",
+        "preparer": "site-publication-780b0e7dcf2438d20cf507d20ddb3a895f2c351a",
+        "reviewer": "site-review-7qZDeHsKqQSZ83_8-SJf7f5BUVajt_mEdYlGTUOZIdI",
+        "source_sha256": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a",
+        "target_digest": "6905567e7e99e53537cb72b658f111e785c17875b7d81f9dc475e89014fd2416"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "780b0e7dcf2438d20cf507d20ddb3a895f2c351a",
         "sha256": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6905567e7e99e53537cb72b658f111e785c17875b7d81f9dc475e89014fd2416"
     }
   }
