@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-091528-39B6-CiglerBinomialHankelDeterminantEvaluations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $r,N$ be nonnegative integers and $s,t$ integers. Form the coefficients and determinants\n$$\nc_{r,t}=\n\\begin{cases}\n\\binom{2t+r}{t}, & t\\ge 0,\\\\\n0, & t<0,\n\\end{cases}\n\\qquad\nd_{r,s}(N)=\\det\\bigl(c_{r,i+j+s}\\bigr)_{0\\le i,j<N}.\n$$\nTake the empty determinant to be $d_{r,s}(0)=1$.\n\nDo the following five identities hold simultaneously for every integer $k\\ge 1$, every integer $m\\ge -1$, and every integer $n\\ge 0$, as stated in Conjecture Seventeen?\n$$\n\\begin{aligned}\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n\\bigr)\n  &= (2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+1+m\\bigr)\n  &= (-1)^{\\binom{m+1}{2}}(2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+k+m+1\\bigr)\n  &= (-1)^{\\binom{m+k+1}{2}}4^k(n+1)^k,\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n\\bigr)\n  &= (-1)^{(k+m)n},\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n+m+1\\bigr)\n  &= (-1)^{\\binom{m+1}{2}+(k+m)n}.\n\\end{aligned}\n$$",
+          "title": "Cigler’s Conjecture Seventeen on binomial Hankel determinant evaluations",
+          "value": "The conjecture specifies exact values of shifted binomial Hankel determinants at five families of sizes, covering both odd and even coefficient parameters and including a boundary shift."
+        },
+        "zh": {
+          "statement": "设 $r,N$ 为非负整数，$s,t$ 为整数。定义系数和行列式\n$$\nc_{r,t}=\n\\begin{cases}\n\\binom{2t+r}{t}, & t\\ge 0,\\\\\n0, & t<0,\n\\end{cases}\n\\qquad\nd_{r,s}(N)=\\det\\bigl(c_{r,i+j+s}\\bigr)_{0\\le i,j<N}.\n$$\n约定空行列式 $d_{r,s}(0)=1$。\n\n对每个整数 $k\\ge 1$、每个整数 $m\\ge -1$ 以及每个整数 $n\\ge 0$，猜想十七中的下列五条等式是否同时成立？\n$$\n\\begin{aligned}\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n\\bigr)\n  &= (2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+1+m\\bigr)\n  &= (-1)^{\\binom{m+1}{2}}(2n+1)^k,\\\\\nd_{2k+2m+1,-m}\\bigl((2k+2m+1)n+k+m+1\\bigr)\n  &= (-1)^{\\binom{m+k+1}{2}}4^k(n+1)^k,\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n\\bigr)\n  &= (-1)^{(k+m)n},\\\\\nd_{2k+2m,-m}\\bigl((2k+2m)n+m+1\\bigr)\n  &= (-1)^{\\binom{m+1}{2}+(k+m)n}.\n\\end{aligned}\n$$",
+          "title": "Cigler 猜想十七：二项式系数的亨克尔行列式求值",
+          "value": "该猜想给出了五族尺寸处移位二项式系数亨克尔行列式的精确求值，涉及奇、偶两类系数参数，并涵盖边界移位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "Section Four, Conjecture Seventeen and the preceding determinant definition, printed page eleven",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed the five identities. He credits earlier results by Johann Cigler and Mike Tyson for the parameter value zero as motivation.",
+        "revision": "780b0e7dcf2438d20cf507d20ddb3a895f2c351a",
+        "sha256": "ceb9350c839bec6c16fecc6cd1e1c7d3c9418aa67456bbeccc4942ae59cb2a7a"
+      },
+      "state": "preparing",
+      "target_digest": "6905567e7e99e53537cb72b658f111e785c17875b7d81f9dc475e89014fd2416"
+    }
+  }
 }
